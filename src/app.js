@@ -1,12 +1,12 @@
+import "dotenv/config";
 import express from "express";
-import dotenv from "dotenv";
-dotenv.config();
 
 import userRoutes from "./routes/userRoutes.js";
 import authRoutes from "./routes/authRoutes.js";
 
-const app = express();
 const port = process.env.PORT;
+
+const app = express();
 
 app.use(express.json());
 

@@ -6,26 +6,31 @@ export default class BaseRepository {
 
     //Create
     async create(data) {
-        return await this.model.create({ data });
+        return await this.prisma[this.model].create({ data });
     }
 
     //Find All
     async findAll() {
-        return await this.model.findMany();
+        return await this.prisma[this.model].findMany();
     }
 
     //Find By ID
     async findById(id) {
-        return await this.model.findUnique({ where: { id } });
+        return await this.prisma[this.model].findUnique({ where: { id } });
+    }
+
+    //Find By Email
+    async findByEmail(email) {
+        return await this.prisma[this.model].findUnique({ where: { email } });
     }
 
     //Update
     async update(id, data) {
-        return await this.model.update({ where: { id }, data });
+        return await this.prisma[this.model].update({ where: { id }, data });
     }
 
     //Delete
     async delete(id) {
-        return await this.model.delete({ where: { id } });
+        return await this.prisma[this.model].delete({ where: { id } });
     }
 }

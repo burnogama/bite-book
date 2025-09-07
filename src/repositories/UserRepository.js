@@ -6,8 +6,8 @@ class UserRepository extends BaseRepository {
         super(prisma, "user");
     }
 
-    async findByEmail(email) {
-        return await this.model.findUnique({
+    async findProfileByEmail(email) {
+        return await this.prisma[this.model].findUnique({
             where: { email },
             select: {
                 name: true,
